@@ -1,0 +1,86 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: silkworm-management
+  
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/silkworm_db?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: root
+  
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password: 
+      database: 0
+      timeout: 3000ms
+
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 100MB
+
+  mail:
+    host: smtp.aliyun.com
+    port: 465
+    username: 
+    password: 
+    properties:
+      mail:
+        smtp:
+          ssl:
+            enable: true
+          auth: true
+
+mybatis-plus:
+  mapper-locations: classpath:mapper/**/*.xml
+  type-aliases-package: com.silkworm.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+jwt:
+  secret: silkworm-management-secret-key-2024-abcdefghijklmnopqrstuvwxyz
+  expiration: 86400000
+  header: Authorization
+  prefix: Bearer 
+
+file:
+  upload-path: /data/silkworm/uploads
+  url-prefix: http://localhost:8080/api/files
+
+alicloud:
+  oss:
+    endpoint: 
+    access-key-id: 
+    access-key-secret: 
+    bucket-name: 
+    url-prefix: 
+
+  sms:
+    access-key-id: 
+    access-key-secret: 
+    sign-name: 
+    template-code: 
+
+wechat:
+  miniapp:
+    app-id: 
+    app-secret: 
+
+logging:
+  level:
+    com.silkworm: debug
+    org.springframework: info
